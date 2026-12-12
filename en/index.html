@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>rblez — Software Engineer &amp; Builder</title>
-  <meta name="description" content="Software engineer from Santiago de Cuba. Building Tiendly, a platform to create online stores with 0% commission for Cuban sellers, and experimenting with products, automations and AI." />
+  <meta name="description" content="Software engineer from Santiago de Cuba. Building Tiendly, a platform to create online stores with 0% commission for Cuban sellers." />
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.rblez.com/en/" />
   <meta property="og:title" content="rblez — Software Engineer &amp; Builder" />
-  <meta property="og:description" content="I build products, systems and automations." />
+  <meta property="og:description" content="I build Tiendly, online stores with 0% commission for Cuban sellers." />
   <meta property="og:image" content="https://www.rblez.com/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
   <meta name="twitter:site" content="@rblez_" />
   <meta name="twitter:creator" content="@rblez_" />
   <meta name="twitter:title" content="rblez — Software Engineer &amp; Builder" />
-  <meta name="twitter:description" content="I build products, systems and automations." />
+  <meta name="twitter:description" content="I build Tiendly, online stores with 0% commission for Cuban sellers." />
   <meta name="twitter:image" content="https://www.rblez.com/og-image.jpg" />
   <meta name="twitter:image:alt" content="Software Engineer &amp; Builder — www.rblez.com" />
   <!-- Icons -->
@@ -131,7 +131,7 @@
     .pill.hot { background: url(/img/noise-m.webp) var(--accent); color: var(--on-accent); border-color: transparent; }
 
     /* Proyectos con vista en vivo */
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem 1.25rem; margin-top: 2rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 40rem; gap: 1.75rem 1.25rem; margin-top: 2rem; }
     .card p { color: var(--muted); font-size: 13px; margin: 0; }
     .card h3 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: .35rem 0 .35rem; }
     .card h3 a { text-decoration: none; }
@@ -142,6 +142,7 @@
     .dev iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; opacity: 0; transition: opacity .5s ease; }
     .dev.ready iframe { opacity: 1; }
     .dev::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+    .dev .cover { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
     .fav { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 11px; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.08); object-fit: cover; background: var(--card); image-rendering: auto; }
     .shot { margin-bottom: 1rem; }
     .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; background: #fff; }
@@ -184,9 +185,7 @@
 
     .js .rv, .js .card { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
     .js .rv.on, .js .card.on { opacity: 1; transform: none; }
-    @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr 1fr; }
       .facts { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
@@ -197,7 +196,7 @@
       .ind .lab { display: none; }
       .ind .bar { width: 10px; } .ind a[aria-current] .bar { width: 18px; }
       .cols { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .grid { gap: 1.75rem; }
       .dev { aspect-ratio: 16 / 10; }
       .now { display: none; }
       .cal { --c: 10px; gap: 2px; }
@@ -216,7 +215,7 @@
       <nav class="lang" aria-label="Language"><a href="/es/" hreflang="es" lang="es">ES</a> / <a href="/en/" hreflang="en" lang="en" aria-current="true">EN</a></nav>
     </div>
   </header>
-  <nav class="ind" aria-label="Sections"><ul><li><a href="#about" data-s="about" aria-label="About"><span class="bar"></span><span class="lab">About</span></a></li><li><a href="#projects" data-s="projects" aria-label="Projects"><span class="bar"></span><span class="lab">Projects</span></a></li><li><a href="#github" data-s="github" aria-label="GitHub"><span class="bar"></span><span class="lab">GitHub</span></a></li></ul></nav>
+  <nav class="ind" aria-label="Sections"><ul><li><a href="#about" data-s="about" aria-label="About"><span class="bar"></span><span class="lab">About</span></a></li><li><a href="#projects" data-s="projects" aria-label="Product"><span class="bar"></span><span class="lab">Product</span></a></li><li><a href="#github" data-s="github" aria-label="GitHub"><span class="bar"></span><span class="lab">GitHub</span></a></li></ul></nav>
   <main id="main">
     <section class="sec" id="about" aria-labelledby="h-about">
       <div class="in">
@@ -226,47 +225,26 @@
         <div class="cols rv">
         <p>Tiendly is a platform to create online stores with <mark>0% commission</mark>, made for Cuban sellers. Every store gets its own catalog, cart and link, and the seller gets each order instantly on Telegram or WhatsApp.</p>
         <p>Selling online in Cuba is unlike anywhere else, so payments follow how people actually pay here: <mark>bank transfers</mark> with BANDEC, BPA and BANMET, MiTransfer, Saldo Móvil, QvaPay, Zelle, PayPal, USDT or cash on delivery.</p>
-        <p>Outside Tiendly I build <mark>bots and automations</mark> that run on their own: alerts, monitors and small services that save hours. I also make open tools, like an explorer of Cuban bank cards or an image to ASCII art converter.</p>
-        <p>Lately I’m experimenting with open <mark>AI agents</mark> that run on your own key. I care about simple: fewer screens, fewer steps and products you understand without a manual.</p>
+        <p>Every store is ready in minutes, no coding: pick a name, upload the products and Tiendly builds the catalog, the cart and a link ready to share.</p>
+        <p>The goal is simple: any Cuban seller should have an online store without needing a PC, a foreign payment gateway or a development team.</p>
         </div>
         <p class="rv">I'm an <mark>e-commerce lover</mark>: I'm obsessed with someone posting a product and a stranger buying it miles away, without ever seeing it in person. In Cuba that's still hard — payments, shipping, trust — so I built Tiendly: to make selling online as simple as posting a photo.</p>
         <dl class="facts rv"><div><dt>Based in</dt><dd>Santiago de Cuba</dd></div><div><dt>Now</dt><dd>Tiendly</dd></div><div><dt>Stack</dt><dd>TypeScript, Svelte, React, Go</dd></div><div><dt>Infra</dt><dd>Supabase, Postgres, Cloudflare, Railway</dd></div></dl>
-        <div class="cta rv"><a class="pill hot" href="#projects">See projects</a><a class="pill" href="mailto:hello@rblez.com">hello@rblez.com</a></div>
+        <div class="cta rv"><a class="pill hot" href="#projects">Explore Tiendly</a><a class="pill" href="mailto:hello@rblez.com">hello@rblez.com</a></div>
       </div>
     </section>
     <section class="sec" id="projects" aria-labelledby="h-proj">
       <div class="in">
-        <p class="kicker rv"><span class="n">02</span><span>Projects</span></p>
-        <h2 id="h-proj" class="rv">Things I’ve <mark>built and shipped</mark>.</h2>
-        <p class="rv">Products and tools that are live and in use today. Tap a name to open it.</p>
+        <p class="kicker rv"><span class="n">02</span><span>Product</span></p>
+        <h2 id="h-proj" class="rv">Tiendly is my <mark>current focus</mark>.</h2>
+        <p class="rv">A platform to create online stores in Cuba, with 0% commission, local payments and orders over Telegram or WhatsApp. It’s live and used every day.</p>
         <div class="grid">
         <article class="card">
-          <div class="dev shot"><img src="/img/preview-tiendly.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Screenshot of the Tiendly home page on desktop: “Create your online store in Cuba. Free and commission-free.”" /></div>
+          <div class="dev shot"><img src="/img/preview-tiendly.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Screenshot of the Tiendly home page on desktop: “Create your online store in Cuba. Free.”" /><a class="cover" href="https://www.tiendly.link" aria-label="Open Tiendly"></a></div>
           <img class="fav" src="/img/icono-tiendly.png" alt="" width="48" height="48" loading="eager" />
           <div class="meta"><span class="idx">01</span><span class="tag">SaaS · E-commerce</span></div>
           <h3><a href="https://www.tiendly.link">Tiendly</a></h3>
           <p>Online stores with <mark>0% commission</mark> for Cuban sellers. Catalog, orders, local payments and alerts on Telegram and WhatsApp.</p>
-        </article>
-        <article class="card">
-          <div class="dev shot"><img src="/img/preview-pickea.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Screenshot of the Pickea home page on desktop: search, “Deals of the day” and the latest listings." /></div>
-          <img class="fav" src="/img/isotipo-pickea.svg" alt="" width="48" height="48" loading="lazy" />
-          <div class="meta"><span class="idx">02</span><span class="tag">Classifieds · QvaPay</span></div>
-          <h3><a href="https://pickea.pages.dev">Pickea</a></h3>
-          <p>Classifieds to buy and sell among Cubans inside QvaPay. Posting is free, and every seller joins with a verified account.</p>
-        </article>
-        <article class="card">
-          <div class="dev shot"><img src="/img/preview-royalessence.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Screenshot of the Royal Essence home page on desktop: “Descubre tu esencia. Deja tu huella.”" /></div>
-          <img class="fav" src="/img/isotipo-royalessence.svg" alt="" width="48" height="48" loading="lazy" />
-          <div class="meta"><span class="idx">03</span><span class="tag">E-commerce · Client · 2026</span></div>
-          <h3><a href="https://www.royalessence.store">Royal Essence</a></h3>
-          <p>Perfume and personal care shop in Cuba. Catalog with orders over WhatsApp and <mark>home delivery</mark> to every province. Design and development of the site and its admin panel.</p>
-        </article>
-        <article class="card">
-          <div class="dev shot"><img src="/img/preview-stabletally.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Screenshot of the Stabletally home page on desktop: “The leaderboard of verified stablecoin revenue”" /></div>
-          <img class="fav" src="/img/isotipo-stabletally.svg" alt="" width="48" height="48" loading="lazy" />
-          <div class="meta"><span class="idx">04</span><span class="tag">Fintech · Stablecoins · 2026</span></div>
-          <h3><a href="https://www.stabletally.com">Stabletally</a></h3>
-          <p>Verified MRR for businesses paid in USDC and USDT, read straight from the chain. Hosted payment pages and a <mark>public leaderboard</mark>; it never holds funds.</p>
         </article>
         </div>
       </div>
